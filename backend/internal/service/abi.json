@@ -1,0 +1,116 @@
+[
+  {
+    "type": "function",
+    "name": "setup",
+    "inputs": [
+      {"name": "interval", "type": "uint256"},
+      {"name": "heirs", "type": "tuple[]",
+        "components": [
+          {"name": "addr",     "type": "address"},
+          {"name": "shareBps", "type": "uint16"}
+        ]
+      },
+      {"name": "tokens", "type": "address[]"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "ping",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "addHeir",
+    "inputs": [
+      {"name": "heir",     "type": "address"},
+      {"name": "shareBps", "type": "uint16"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "removeHeir",
+    "inputs": [{"name": "heir", "type": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "addToken",
+    "inputs": [{"name": "token", "type": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "removeToken",
+    "inputs": [{"name": "token", "type": "address"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setInterval",
+    "inputs": [{"name": "newInterval", "type": "uint256"}],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "cancelWill",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "claim",
+    "inputs": [
+      {"name": "owner", "type": "address"},
+      {"name": "token", "type": "address"}
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "getWill",
+    "inputs": [{"name": "owner", "type": "address"}],
+    "outputs": [
+      {"name": "lastPing", "type": "uint256"},
+      {"name": "interval", "type": "uint256"},
+      {"name": "deadline", "type": "uint256"},
+      {"name": "heirs", "type": "tuple[]",
+        "components": [
+          {"name": "addr",     "type": "address"},
+          {"name": "shareBps", "type": "uint16"}
+        ]
+      },
+      {"name": "tokens", "type": "address[]"}
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isExpired",
+    "inputs": [{"name": "owner", "type": "address"}],
+    "outputs": [{"name": "", "type": "bool"}],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "hasClaimed",
+    "inputs": [
+      {"name": "owner", "type": "address"},
+      {"name": "token", "type": "address"},
+      {"name": "heir",  "type": "address"}
+    ],
+    "outputs": [{"name": "", "type": "bool"}],
+    "stateMutability": "view"
+  }
+]

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustInCase — Crypto Inheritance</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo">JustInCase</div>
+    <div id="roleSelector" class="role-selector hidden">
+      <button id="btnRoleOwner" class="role-btn role-btn--active">Завещатель</button>
+      <button id="btnRoleHeir"  class="role-btn">Наследник</button>
+    </div>
+    <button id="btnConnect" class="btn btn--primary">Подключить кошелёк</button>
+    <span id="walletAddress" class="wallet-address hidden"></span>
+  </header>
+
+  <main class="container">
+
+    <!-- Status panel -->
+    <section class="card" id="sectionStatus">
+      <h2>Статус завещания</h2>
+      <div id="statusContent" class="status-idle">Кошелёк не подключён</div>
+      <div id="timerBlock" class="hidden">
+        <p>Следующий дедлайн: <strong id="nextDeadline">—</strong></p>
+        <button id="btnPing" class="btn btn--success btn--large">
+          ✅ Я живой (Ping)
+        </button>
+      </div>
+    </section>
+
+    <!-- Setup will -->
+    <section class="card" id="sectionSetup">
+      <h2>Настройка завещания</h2>
+
+      <!-- Shown when NO will exists -->
+      <div id="willCreateForm">
+        <div class="form-group">
+          <label>Интервал подтверждения (дней)</label>
+          <input id="inputInterval" type="number" min="1" value="30" class="input" />
+        </div>
+
+        <h3>Наследники</h3>
+        <div id="heirsList"></div>
+        <button id="btnAddHeir" class="btn btn--secondary">+ Добавить наследника</button>
+
+        <div class="form-actions">
+          <button id="btnSetup" class="btn btn--primary">Создать завещание</button>
+        </div>
+      </div>
+
+      <!-- Shown when will EXISTS -->
+      <div id="willCancelBlock" class="hidden">
+        <div class="form-group">
+          <label>Интервал подтверждения (дней)</label>
+          <div class="custom-token-row">
+            <input id="inputIntervalEdit" type="number" min="1" value="30" class="input" />
+            <button id="btnSetInterval" class="btn btn--secondary">Обновить интервал</button>
+          </div>
+        </div>
+
+        <h3>Наследники</h3>
+        <div id="heirsManageList"></div>
+        <div class="heir-row" style="margin-top:.5rem">
+          <input type="text" id="inputNewHeirAddr" placeholder="0x адрес наследника" class="input heir-addr" />
+          <input type="number" id="inputNewHeirShare" placeholder="Доля %" min="1" max="100" class="input heir-share" style="width:100px" />
+          <button id="btnAddHeirManage" class="btn btn--primary btn--sm">+ Добавить</button>
+        </div>
+
+        <h3 style="margin-top:1.5rem">Токены завещания</h3>
+        <div id="willTokensList"></div>
+        <div class="custom-token-row" style="margin-top:.5rem">
+          <input type="text" id="inputNewTokenAddr" placeholder="0x адрес токена" class="input" />
+          <button id="btnAddWillToken" class="btn btn--primary btn--sm">+ Добавить</button>
+        </div>
+
+        <div class="form-actions" style="margin-top:1.5rem">
+          <button id="btnCancelWill" class="btn btn--danger">Отменить завещание</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assets -->
+    <section class="card" id="sectionAssets">
+      <h2>Мои активы</h2>
+
+      <!-- Preset tokens -->
+      <h3>Популярные токены (Sepolia)</h3>
+      <div id="presetTokensList" class="preset-tokens"></div>
+
+      <!-- Custom token -->
+      <h3>Добавить кастомный токен</h3>
+      <div class="custom-token-row">
+        <input id="inputCustomToken" type="text" placeholder="0x адрес контракта..." class="input" />
+        <button id="btnLookupToken" class="btn btn--secondary">Проверить</button>
+      </div>
+      <div id="tokenPreview" class="token-preview hidden"></div>
+      <button id="btnAddCustomToken" class="btn btn--primary hidden">+ Добавить токен</button>
+
+      <!-- Added tokens with balances -->
+      <h3>Мои токены</h3>
+      <div id="myTokensList" class="my-tokens-list">
+        <p class="muted" id="myTokensEmpty">Токены не добавлены</p>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- Heir: search will -->
+    <section class="card hidden" id="sectionHeirSearch">
+      <h2>Поиск завещания</h2>
+      <div class="form-group">
+        <label>Адрес завещателя</label>
+        <input id="inputOwnerAddress" type="text" placeholder="0x…" class="input" />
+      </div>
+      <button id="btnSearchWill" class="btn btn--primary">Найти завещание</button>
+    </section>
+
+    <!-- Heir: will info + claim -->
+    <section class="card hidden" id="sectionHeirWill">
+      <h2>Статус завещания</h2>
+      <div id="heirWillInfo"></div>
+
+      <h3 style="margin-top:1.5rem">Токены для получения</h3>
+      <div id="heirTokensList"></div>
+
+      <div class="custom-token-row" style="margin-top:1rem">
+        <input id="inputHeirCustomToken" type="text" placeholder="0x адрес токена (дополнительно)…" class="input" />
+        <button id="btnHeirAddToken" class="btn btn--secondary">+ Добавить токен</button>
+      </div>
+    </section>
+
+  <!-- Heir row template -->
+  <template id="tmplHeirRow">
+    <div class="heir-row">
+      <input type="text" placeholder="0x адрес наследника" class="input heir-addr" />
+      <input type="number" placeholder="Доля %" min="1" max="100" class="input heir-share" style="width:100px" />
+      <button class="btn btn--danger btn--sm heir-remove">✕</button>
+    </div>
+  </template>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

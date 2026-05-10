@@ -1,0 +1,61 @@
+openapi: "3.0.3"
+info:
+  title: JustInCase Backend API
+  version: "1.0"
+  description: |
+    Provides configuration and contract metadata for the JustInCase frontend.
+    All blockchain transactions are sent directly from the frontend to the chain.
+
+servers:
+  - url: http://localhost:8080
+
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      tags: [system]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+
+  /api/config:
+    get:
+      summary: Service configuration
+      description: Returns contract address, chain ID and RPC URL
+      tags: [config]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfigResponse"
+
+  /api/contract/abi:
+    get:
+      summary: Contract ABI
+      description: Returns the latest JustInCase contract ABI
+      tags: [contract]
+      responses:
+        "200":
+          description: ABI array
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {}
+
+components:
+  schemas:
+    ConfigResponse:
+      type: object
+      properties:
+        contractAddress: { type: string, example: "0xabc..." }
+        chainId:         { type: integer, example: 11155111 }
+        rpcUrl:          { type: string, example: "https://sepolia.infura.io/..." }

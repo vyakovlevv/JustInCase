@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustInCase — Crypto Inheritance</title>
+  <script type="module" crossorigin src="/assets/index-BleTI3B7.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYtsflu3.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__logo">JustInCase</div>
+    <button id="btnConnect" class="btn btn--primary">Подключить кошелёк</button>
+    <span id="walletAddress" class="wallet-address hidden"></span>
+  </header>
+
+  <main class="container">
+
+    <!-- Status panel -->
+    <section class="card" id="sectionStatus">
+      <h2>Статус завещания</h2>
+      <div id="statusContent" class="status-idle">Кошелёк не подключён</div>
+      <div id="timerBlock" class="hidden">
+        <p>Следующий дедлайн: <strong id="nextDeadline">—</strong></p>
+        <button id="btnPing" class="btn btn--success btn--large">
+          ✅ Я живой (Ping)
+        </button>
+      </div>
+    </section>
+
+    <!-- Setup will -->
+    <section class="card" id="sectionSetup">
+      <h2>Настройка завещания</h2>
+
+      <div class="form-group">
+        <label>Интервал подтверждения (дней)</label>
+        <input id="inputInterval" type="number" min="1" value="30" class="input" />
+      </div>
+
+      <div id="eip7702Badge" class="eip7702-badge hidden"></div>
+
+      <div class="form-group">
+        <label>
+          <input id="checkEIP7702" type="checkbox" />
+          Активировать EIP-7702 (рекомендуется)
+        </label>
+        <small>
+          Подпишет делегирование вашего EOA контракту JustInCase — токены можно будет
+          наследовать без отдельных approve. Делегирование и настройка завещания
+          отправляются в <strong>одной транзакции</strong>.
+        </small>
+      </div>
+      <button id="btnRevokeEIP7702" class="btn btn--secondary btn--sm hidden">
+        Отозвать EIP-7702 делегирование
+      </button>
+
+      <h3>Наследники</h3>
+      <div id="heirsList"></div>
+      <button id="btnAddHeir" class="btn btn--secondary">+ Добавить наследника</button>
+
+      <div class="form-actions">
+        <button id="btnSetup" class="btn btn--primary">Создать / Обновить завещание</button>
+      </div>
+    </section>
+
+    <!-- Assets -->
+    <section class="card" id="sectionAssets">
+      <h2>Активы</h2>
+
+      <!-- Preset tokens -->
+      <h3>Популярные токены (Sepolia)</h3>
+      <div id="presetTokensList" class="preset-tokens"></div>
+
+      <!-- Custom token -->
+      <h3>Добавить кастомный токен</h3>
+      <div class="custom-token-row">
+        <input id="inputCustomToken" type="text" placeholder="0x адрес контракта..." class="input" />
+        <button id="btnLookupToken" class="btn btn--secondary">Проверить</button>
+      </div>
+      <div id="tokenPreview" class="token-preview hidden"></div>
+      <button id="btnAddCustomToken" class="btn btn--primary hidden">+ Добавить токен</button>
+
+      <!-- Added tokens with balances -->
+      <h3>Мои токены</h3>
+      <div id="myTokensList" class="my-tokens-list">
+        <p class="muted" id="myTokensEmpty">Токены не добавлены</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Heir row template -->
+  <template id="tmplHeirRow">
+    <div class="heir-row">
+      <input type="text" placeholder="0x адрес наследника" class="input heir-addr" />
+      <input type="number" placeholder="Доля %" min="1" max="100" class="input heir-share" style="width:100px" />
+      <button class="btn btn--danger btn--sm heir-remove">✕</button>
+    </div>
+  </template>
+
+</body>
+</html>

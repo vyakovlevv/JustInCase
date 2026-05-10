@@ -1,0 +1,170 @@
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.header__logo { font-size: 1.25rem; font-weight: 700; color: #0284c7; margin-right: auto; }
+.wallet-address { font-size: .85rem; color: #64748b; font-family: monospace; }
+
+/* ── Role selector ───────────────────────────────────────────────────────── */
+.role-selector {
+  display: flex;
+  gap: .25rem;
+  background: #f1f5f9;
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.role-btn {
+  padding: .4rem .9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 500;
+  background: transparent;
+  color: #64748b;
+  transition: background .15s, color .15s;
+}
+.role-btn:hover { background: #e2e8f0; color: #1e293b; }
+.role-btn--active { background: #0284c7; color: #ffffff; }
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.card h2 { font-size: 1.1rem; font-weight: 600; color: #0f172a; }
+.card h3 { font-size: .95rem; font-weight: 600; color: #334155; margin-top: .5rem; }
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: opacity .15s;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn--primary   { background: #0284c7; color: #ffffff; }
+.btn--secondary { background: #e2e8f0; color: #334155; }
+.btn--success   { background: #16a34a; color: #ffffff; }
+.btn--danger    { background: #dc2626; color: #ffffff; }
+.btn--large     { padding: .75rem 1.5rem; font-size: 1rem; }
+.btn--sm        { padding: .3rem .65rem; font-size: .8rem; }
+
+/* ── Form ────────────────────────────────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: .4rem; }
+.form-group label { font-size: .85rem; color: #64748b; }
+.input {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: .5rem .75rem;
+  font-size: .9rem;
+  width: 100%;
+}
+.input:focus { outline: none; border-color: #0284c7; }
+.form-actions { display: flex; gap: .75rem; margin-top: .5rem; }
+.custom-token-row { display: flex; gap: .5rem; }
+.custom-token-row .input { flex: 1; }
+
+/* ── Status ──────────────────────────────────────────────────────────────── */
+.status-idle { color: #64748b; }
+.status-ok   { color: #16a34a; }
+.status-dead { color: #dc2626; }
+.muted       { color: #94a3b8; font-size: .85rem; }
+
+/* ── Heirs list ──────────────────────────────────────────────────────────── */
+#heirsList { display: flex; flex-direction: column; gap: .5rem; }
+.heir-row  { display: flex; gap: .5rem; align-items: center; }
+.heir-row .input { flex: 1; }
+
+/* ── Preset tokens chips ─────────────────────────────────────────────────── */
+.preset-tokens { display: flex; flex-wrap: wrap; gap: .5rem; }
+.token-chip {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .4rem .75rem;
+}
+.token-chip--added { opacity: .6; }
+.token-chip__badge {
+  width: 1.5rem; height: 1.5rem;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; font-weight: 700; color: #fff;
+}
+.token-chip__info { display: flex; flex-direction: column; line-height: 1.2; }
+.token-chip__info small { color: #94a3b8; font-size: .75rem; }
+
+/* ── Token preview ───────────────────────────────────────────────────────── */
+.token-preview {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.token-preview__row { display: flex; gap: .75rem; font-size: .875rem; }
+.token-preview__label { color: #94a3b8; min-width: 80px; }
+
+/* ── My tokens list ──────────────────────────────────────────────────────── */
+.my-tokens-list { display: flex; flex-direction: column; gap: .5rem; }
+.my-token-row {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: .5rem .75rem;
+}
+.my-token-row__left { display: flex; flex-direction: column; flex: 1; }
+.my-token-row__symbol { font-weight: 600; font-size: .9rem; }
+.my-token-row__name   { font-size: .8rem; }
+.token-balance { font-size: .875rem; color: #64748b; }
+.heir-action { margin-left: auto; white-space: nowrap; }
+
+/* ── Utility ─────────────────────────────────────────────────────────────── */
+.hidden { display: none !important; }
